@@ -1,9 +1,6 @@
 ## C-Eval推理脚本
 
-本项目在[C-Eval评测数据集](https://cevalbenchmark.com)上测试了相关模型效果，其中测试集包含12.3K个选择题，涵盖52个学科。
-
-
-接下来将介绍C-Eval数据集的预测方法。
+本项目在[C-Eval评测数据集](https://cevalbenchmark.com)上测试了相关模型效果，其中测试集包含12.3K个选择题，涵盖52个学科。接下来将介绍C-Eval数据集的预测方法。
 
 ### 数据准备
 
@@ -19,7 +16,7 @@ unzip ceval-exam.zip -d data
 
 运行以下脚本：
 ```bash
-model_path=path/to/chinese-mixtral
+model_path=path/to/chinese-llama3
 output_path=path/to/your_output_dir
 
 cd scripts/ceval
