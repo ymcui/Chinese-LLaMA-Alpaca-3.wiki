@@ -5,6 +5,7 @@
   - [🤗transformers](./inference_with_transformers_zh)
   - [text-generation-webui](./text-generation-webui_zh)
   - [LM Studio](./lmstudio_zh)
+  - [Ollama](./ollama_zh)
   - [仿OpenAI API](./openai_api_zh)
 - **效果与评测**
   - [C-Eval推理脚本](./ceval_zh)
@@ -24,6 +25,7 @@
   - [🤗transformers](./inference_with_transformers_en)
   - [text-generation-webui](./text-generation-webui_en)
   - [LM Studio](./lmstudio_en)
+  - [Ollama](./ollama_en)
   - [OpenAI API Demo](./openai_api_en)
 - **System Performance**
   - [C-Eval Inference Script](./ceval_en) 
