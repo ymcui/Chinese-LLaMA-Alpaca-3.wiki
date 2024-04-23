@@ -1,4 +1,4 @@
-## 使用LM Studio进行聊天
+## 使用LM Studio进行聊天（未更新，请勿参考）
 
 [LM Studio](https://lmstudio.ai)是一个多平台（macOS, Windows, Linux）的大模型聊天程序，能够加载GGUF格式（llama.cpp）的模型。接下来将简要介绍使用方法。其余用途请自行尝试和查阅官方手册进行了解。
 

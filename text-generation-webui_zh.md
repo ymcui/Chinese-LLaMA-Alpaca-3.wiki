@@ -1,4 +1,4 @@
-## 使用text-generation-webui进行推理
+## 使用text-generation-webui进行推理（未更新，请勿参考）
 
 用于运行大模型(如huggingface格式, gguf格式等)的gradio web UI。
 

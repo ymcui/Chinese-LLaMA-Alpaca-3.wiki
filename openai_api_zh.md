@@ -1,4 +1,4 @@
-## 仿OpenAI API
+## 仿OpenAI API（未更新，请勿参考）
 
 > 更加详细的OpenAI API信息：<https://platform.openai.com/docs/api-reference>
 

@@ -1,4 +1,4 @@
-## 模型合并与转换
+## 模型合并与转换（未更新，请勿参考）
 
 以下介绍了手动将LoRA与原版[Mixtral-8x7B-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-v0.1)合并得到完整模型的流程。如网络带宽充足，建议直接下载完整版模型。
 

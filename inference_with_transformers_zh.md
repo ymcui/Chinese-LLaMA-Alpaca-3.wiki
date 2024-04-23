@@ -1,4 +1,4 @@
-## 使用transformers进行推理
+## 使用transformers进行推理（未更新，请勿参考）
 
 我们提供了命令行方式使用原生Transformers进行推理。下面以加载Chinese-Mixtral-Instruct模型为例说明启动方式。
 
