@@ -1,31 +1,88 @@
-## 使用LM Studio进行聊天
+## Using Ollama for Chatting
 
-[LM Studio](https://lmstudio.ai)是一个多平台（macOS, Windows, Linux）的大模型聊天程序，能够加载GGUF格式（llama.cpp）的模型。接下来将简要介绍使用方法。其余用途请自行尝试和查阅官方手册进行了解。
+[Ollama](https://ollama.com) is a multi-platform (macOS, Windows, Linux) large model chat program capable of loading models in GGUF format (`llama.cpp`). The following is a brief introduction on how to use it. For other purposes, please try it out yourself and refer to the official manual for more information.
 
-### Step1: 下载对应平台的应用程序
+### Step 1: Download the Application for Your Platform
 
-<img width="724" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/43be5862-c01e-42bc-bd05-5d29428add39">
+Go to the official page to download the software for your platform: https://ollama.com/download
 
-### Step2: 整理模型目录
+<img width="456" alt="image" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/6430ae79-88a4-4118-9589-6c7cecf8045f">
 
-新建一个`models`目录，并按以下格式整理模型文件（可以复制，也可以设置软连接），与HuggingFace模型库中的命名类似。
-例如：`hfl/chinese-mixtral-instruct`模型可以按以下目录形式设置，其中最后一层里放入GGUF模型。
+### Step 2: Install Ollama
+
+- macOS: After downloading, directly drag it into "Applications"
+- Windows preview: Download and run the exe file
+- Linux: Execute the following command
+
 ```
-- hfl
-  - chinese-mixtral-instruct
-    - ggml-model-q4_0.gguf
+curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-### Step3: 打开程序，设置模型库地址
+For other platforms, please refer to: https://github.com/ollama/ollama?tab=readme-ov-file#ollama
 
-打开程序之后，点击最后一个文件夹图标的TAB。在Local models folder一栏，点击change，指向上一步新建的models目录。完成设置后将会列出所有识别出的模型。设置为Mistral Instruct指令模板。
+### Step 3: Create a `Modelfile`
 
-<img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/eb318cfd-dd08-4d34-8cf2-a1703e85db1b">
+Write a `Modelfile` in a text editor with the following content:
 
-*注：目前Mixtral会被识别为LLaMA，并不影响模型的推理。*
+```
+FROM /your-path-to-ggml/ggml-model-q8_0.gguf
+TEMPLATE """{{ if .System }}system
 
-### Step4: 开始聊天
+{{ .System }}{{ end }}{{ if .Prompt }}user
 
-点击第三个对话按钮，进入聊天程序。上方选择模型进行加载。右侧栏可设置系统指令、启用GPU、上下文窗口大小等内容。左侧栏可新建会话。
+{{ .Prompt }}{{ end }}assistant
 
-<img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/bf78014f-1cdb-4363-b8bb-877f5c59eacb">
+{{ .Response }}"""
+SYSTEM """"""
+PARAMETER num_keep 24
+PARAMETER stop 
+PARAMETER stop 
+PARAMETER stop 
+PARAMETER stop assistant
+```
+
+Where:
+
+- `FROM` points to the path of the GGUF file, here used is the Instruct model for chat interaction
+- `TEMPLATE` defines the instruction template format for Llama-3-Instruct
+- `SYSTEM` sets system commands (currently set to none)
+- `PARAMETER` fields define some hyperparameters, see the detailed list here: https://github.com/ollama/ollama/blob/main/docs/modelfile.md
+
+### Step 4: Create a Model Instance
+
+Run the following command in the terminal to create a model instance named llama3-zh-inst, loading the `Modelfile` configuration:
+
+```bash
+ollama create llama3-zh-inst -f Modelfile
+```
+
+Log output during the creation process like:
+
+```
+transferring model data
+creating model layer
+creating template layer
+creating system layer
+creating parameters layer
+creating config layer
+using already created layer sha256:f2a44c6358e8e0a60337f8a1b31f55f457558eeefd4f344272e44b0e73a86a32
+using already created layer sha256:8ab4849b038cf0abc5b1c9b8ee1443dca6b93a045c2272180d985126eb40bf6f
+writing layer sha256:b821abf159071cfc90f0941b5ca7ef721f229cfcfadcf95b5c58d0ceb3e773c7
+writing layer sha256:dc4ec177268acc3382fc6c3a395e577bf13e9e0340dd313a75f62df95c48bc1d
+writing manifest
+success
+```
+
+After the output says `success`, it indicates the creation is complete.
+
+### Step 5: Start Chatting
+
+Enter the following command to start the chat program
+
+```bash
+ollama run llama3-zh-inst
+```
+
+After `>>>`, enter user commands; type `/bye` to end the chat.
+
+For other uses of ollama, please refer to the official documentation: https://github.com/ollama/ollama?tab=readme-ov-file#cli-reference
