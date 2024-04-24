@@ -1,4 +1,4 @@
-## C-Eval推理脚本（未更新，请勿参考）
+## C-Eval推理脚本
 
 本项目在[C-Eval评测数据集](https://cevalbenchmark.com)上测试了相关模型效果，其中测试集包含12.3K个选择题，涵盖52个学科。接下来将介绍C-Eval数据集的预测方法。
 
@@ -36,7 +36,7 @@ python eval.py \
 
 #### 参数说明
 
-* `model_path`：待评测模型所在目录（**完整**的Chinese-Mixtral或Chinese-Mixtral-Instruct模型，非LoRA）
+* `model_path`：待评测模型所在目录（**完整**的Chinese-Llama-3或Chinese-Llama-3-Instruct模型，非LoRA）
 
 * `cot`：是否使用chain-of-thought
 
@@ -44,7 +44,7 @@ python eval.py \
 
 * `ntrain`：`few_shot=True`时，指定few-shot实例的数量（5-shot：`ntrain=5`）；`few_shot=False`时该项不起作用
 
-* `with_prompt`：模型输入是否包含针对mixtral模型的指令模板
+* `with_prompt`：模型输入是否包含针对Llama-3-Instruct模型的指令模板
 
 * `constrained_decoding`：由于C-Eval评测的标准答案格式为选项'A'/'B'/'C'/'D'，所以我们提供了两种从模型生成内容中抽取答案的方案：
   * 当`constrained_decoding=True`，计算模型生成的第一个token分别为'A', 'B', 'C', 'D'的概率，选择其中概率最大的一个作为答案
