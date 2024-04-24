@@ -35,7 +35,7 @@ $ LLAMA_METAL=1 make
 
 ###  Step 2: 生成量化版本模型
 
-（💡 也可直接下载已量化好的GGUF模型：[GGUF模型](https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/blob/main/README.md#下载地址)）
+💡 也可直接下载已量化好的GGUF模型：[下载地址](https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/blob/main/README.md#下载地址)
 
 目前llama.cpp已支持`.safetensors`文件以及Hugging Face格式`.bin`转换为FP16的GGUF格式。
 
