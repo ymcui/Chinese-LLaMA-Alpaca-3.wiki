@@ -19,7 +19,7 @@ $ pip install -r requirements.txt
 相关文件列表（建议只下载safetensors格式权重）：
 
 ```
-original/  <--- 这个文件夹不用下载，里面是pth格式的权重
+original/  <-- 这个文件夹不用下载，里面是pth格式的权重
 config.json
 generation_config.json
 model-00001-of-00004.safetensors
