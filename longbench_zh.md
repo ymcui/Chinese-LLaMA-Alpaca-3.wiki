@@ -33,7 +33,7 @@ data_class=zh
 max_length=7680
 
 cd scripts/longbench
-python pred_mxitral.py \
+python pred.py \
     --model_path ${model_path} \
     --predict_on ${data_class} \
     --output_dir ${output_dir} \
