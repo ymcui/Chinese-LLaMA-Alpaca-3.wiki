@@ -16,7 +16,7 @@ unzip ceval-exam.zip -d data
 
 运行以下脚本：
 ```bash
-model_path=path/to/chinese-llama3
+model_path=path/to/llama-3-chinese
 output_path=path/to/your_output_dir
 
 cd scripts/ceval
@@ -36,7 +36,7 @@ python eval.py \
 
 #### 参数说明
 
-* `model_path`：待评测模型所在目录（**完整**的Chinese-Llama-3或Chinese-Llama-3-Instruct模型，非LoRA）
+* `model_path`：待评测模型所在目录（**完整**的Llama-3-Chinese或Llama-3-Chinese-Instruct模型，非LoRA）
 
 * `cot`：是否使用chain-of-thought
 

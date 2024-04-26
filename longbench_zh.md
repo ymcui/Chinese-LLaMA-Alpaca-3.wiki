@@ -1,11 +1,9 @@
 ## LongBench推理脚本
 
-[LongBench](https://github.com/THUDM/LongBench/)是一个多任务、中英双语、针对大语言模型**长文本理解能力**的评测基准，覆盖了多个长文本应用场景。本项目在LongBench上测试了相关模型效果。
+[LongBench](https://github.com/THUDM/LongBench/)是一个多任务、中英双语、针对大语言模型**长文本理解能力**的评测基准，覆盖了多个长文本应用场景。接下来介绍LongBench评测方法。
 
 
-### 环境与数据准备
-
-#### 环境配置
+### 环境配置
 
 按照官方的`requirements.txt`配置环境，相关依赖复制如下：
 
@@ -20,7 +18,7 @@ torch>=2.0.1
 transformers==4.40.0
 ```
 
-#### 数据准备
+### 数据准备
 
 无需单独下载数据。预测脚本会自动从 🤗 Datasets下载所需数据。
 
@@ -29,7 +27,7 @@ transformers==4.40.0
 
 运行以下脚本进行推理：
 ```bash
-model_path=path/to/chinese_llama3
+model_path=path/to/llama-3-chinese
 output_path=path/to/output_dir
 data_class=zh
 max_length=7680
@@ -45,14 +43,14 @@ python pred_mxitral.py \
 
 #### 参数说明
 
-* `--model_path ${model_path}`：待评测模型所在目录（**完整**的Chinese-Llama-3或Chinese-Llama-3-Instruct模型，非LoRA）
+* `--model_path ${model_path}`：待评测模型所在目录（**完整**的Llama-3-Chinese或Llama-3-Chinese-Instruct模型，非LoRA）
 * `--predict_on {data_class}`: 指定待预测的任务，可以为`en`，`zh`，`code`，或它们的组合，以逗号分隔，如`en,zh,code`
 * `--output_dir ${output_dir}`：评测结果的输出目录
 * `--max_length ${max_length}`：指令的最大长度。注意此长度不包括任务相关prompt在内
 * `--gpus ${gpus}`：如需指定特定的GPU，请使用此参数，如`0,1`
 * `--e`：在LongBench-E数据集上进行预测。参考LongBench官方文档以了解LongBench-E的详细说明。
 * `--load_in_4bit`：显存不足的情况下，以4bit量化形式加载模型。
-* `--use_flash_attention_2`：使用flash-attn2加速推理，否则使用SDPA加速
+* `--use_flash_attention_2`：使用Flash-Attention 2加速推理，否则使用SDPA加速
 
 
 待模型运行结束后，在`${output_dir}/pred/`或`${output_dir}/pred_e/`下（取决于是否在LongBench-E上测试，即是否使用了`-e`）将生成各对应任务的预测文件（jsonl格式）。执行以下命令计算效果指标：
@@ -65,7 +63,7 @@ python eval.py --output_dir ${output_dir}
 python eval.py --output_dir ${output_dir} -e
 ```
 
-计算结果存放在`${output_dir}/pred/result.json`或`${output_dir}/pred_e/result.json`下。例如在LongBench中文任务上测试（`--predict_on zh`) Chinese-llama-3-Instruct，结果为：
+计算结果存放在`${output_dir}/pred/result.json`或`${output_dir}/pred_e/result.json`下。例如在LongBench中文任务上测试（`--predict_on zh`) Llama-3-Chinese-Instruct，结果为：
 
 ```json
 {
