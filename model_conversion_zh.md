@@ -6,7 +6,7 @@
 
 1. 运行前确保拉取仓库最新版代码：`git pull`
 2. 确保机器有足够的内存加载完整模型以进行合并模型操作
-4. 安装依赖库（项目根目录`requirements.txt`）：
+3. 安装依赖库（项目根目录`requirements.txt`）：
 
 ```bash
 $ pip install -r requirements.txt
@@ -39,13 +39,13 @@ tokenizer.json
 ```bash
 $ python scripts/merge_llama3_with_chinese_lora_low_mem.py \
     --base_model path_to_original_llama3_dir \
-    --lora_model path_to_chinese_llama3_lora \
+    --lora_model path_to_lora \
     --output_dir path_to_output_dir 
 ```
 
 参数说明：
 
 - `--base_model`：存放原版Llama-3模型权重和配置文件的目录
-- `--lora_model`：中文Llama-3或者中文Llama-3-Instruct的LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称（会自动下载）
+- `--lora_model`：Llama-3-Chinese或者Llama-3-Chinese-Instruct的LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称（会自动下载）
 - `--output_dir`：指定保存全量模型权重的目录，默认为`./`
 - （可选）`--verbose`：显示合并过程中的详细信息

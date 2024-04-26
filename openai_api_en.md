@@ -1,10 +1,8 @@
 ## OpenAI API Demo
 
-> For more detailed information on the OpenAI API, visit: <https://platform.openai.com/docs/api-reference>
-
 This is a simple demo of a server styled after the OpenAI API, implemented with fastapi.
 
-The following shows an example of loading with Chinese-Mixtral-Instruct in 4bit mode, tested on an A100 (40G), occupying approximately 24.4G of VRAM.
+The following shows an example of loading with Llama-3-Chinese-Instruct-8B.
 
 ## Deployment
 
@@ -22,9 +20,9 @@ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/bas
 
 Parameter explanations:
 
-- `--base_model {base_model}`: Directory containing the HF-formatted LLaMA-2 model weights and configuration files, can be the merged Chinese Alpaca-2 model (in this case, `--lora_model` is not needed), or the original LLaMA-2 model converted to HF format (needs `--lora_model`).
+- `--base_model {base_model}`: Directory containing the HF-formatted merged Llama-3-Chinese-Instruct model (in this case, `--lora_model` is not needed), or the original Llama-3 model converted to HF format (needs `--lora_model`).
 
-- `--lora_model {lora_model}`: Directory where the Chinese Alpaca-2 LoRA unpacked files are located, can also use the 🤗Model Hub model call name. If this parameter is not provided, only the model specified by --base_model is loaded.
+- `--lora_model {lora_model}`: Directory where the Llama-3-Chinese-Instruct LoRA unpacked files are located, can also use the 🤗Model Hub model call name. If this parameter is not provided, only the model specified by --base_model is loaded.
 
 - `--tokenizer_path {tokenizer_path}`: Directory storing the corresponding tokenizer. If this parameter is not provided, its default value is the same as `--lora_model`; if `--lora_model` is also not provided, its default value is the same as --base_model.
 
@@ -65,7 +63,7 @@ JSON response:
   "id": "cmpl-XyN3HwTjKFbNLS88J79C5D",
   "object": "text_completion",
   "created": 1711419745,
-  "model": "chinese-mixtral",
+  "model": "llama-3-chinese",
   "choices": [
     {
       "index": 0,
@@ -121,7 +119,7 @@ JSON response:
   "id": "chatcmpl-tM9d3ECpZMRojTBgYx53ej",
   "object": "chat.completion",
   "created": 1711420136,
-  "model": "chinese-mixtral",
+  "model": "llama-3-chinese",
   "choices": [
     {
       "index": 0,
@@ -165,7 +163,7 @@ JSON response:
   "id": "chatcmpl-xjXrJwWEWn8hgsWQw4XFj9",
   "object": "chat.completion",
   "created": 1711420549,
-  "model": "chinese-mixtral",
+  "model": "llama-3-chinese",
   "choices": [
     {
       "index": 0,
@@ -246,6 +244,6 @@ JSON response:
             "index": 0
         }
     ],
-    "model": "chinese-mixtral"
+    "model": "llama-3-chinese"
 }
 ```

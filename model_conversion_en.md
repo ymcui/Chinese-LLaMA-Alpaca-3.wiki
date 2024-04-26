@@ -1,51 +1,52 @@
-## Model Conversion
+## Model Merging and Conversion
 
-This section describes the process of manually merging LoRA with the original [Mixtral-8x7B-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-v0.1) to obtain a complete model. If you have sufficient network bandwidth, it is recommended to download the complete model directly.
+Here are the steps for manually merging LoRA weights with the original [Llama-3-8B](https://huggingface.co/meta-llama/Meta-Llama-3-8B) to create a complete model. If you have sufficient network bandwidth, it is recommended to download the full model directly.
 
 ### Preparation
 
-1. Before running, ensure that the latest version of the repository is pulled: `git pull`
-2. Ensure that your machine has enough memory to load the full model for the model merge operation
-3. Install dependencies (`requirements.txt` in the root of this project):
+1. Ensure you have pulled the latest version of the repository: `git pull`
+2. Ensure your machine has enough memory to load the complete model for merging operations.
+3. Install the required libraries (from the project root directory `requirements.txt`):
 
 ```bash
 $ pip install -r requirements.txt
 ```
 
-### Step 1: Obtain the Original **Mixtral-8x7B-v0.1** Model
+### Step 1: Obtain the Original Llama-3-8B Model
 
-Original Mixtral-8x7B-v0.1: https://huggingface.co/mistralai/Mixtral-8x7B-v0.1
+Download the original Llama-3-8B model (not the Instruct version) from: [Meta-Llama-3-8B on Hugging Face](https://huggingface.co/meta-llama/Meta-Llama-3-8B)
 
-Related files (you only need to download the safetensors format model weights):
+Suggested files to download (only download safetensors format weights):
 
 ```
+original/  <-- This folder is not needed, it contains pth format weights
 config.json
 generation_config.json
-model-00001-of-00019.safetensors
-model-00002-of-00019.safetensors
-...
-model-00019-of-00019.safetensors
+model-00001-of-00004.safetensors
+model-00002-of-00004.safetensors
+model-00003-of-00004.safetensors
+model-00004-of-00004.safetensors
 model.safetensors.index.json
 special_tokens_map.json
 tokenizer_config.json
 tokenizer.json
-tokenizer.model
 ```
 
 ### Step 2: Merge LoRA Weights to Generate Full Model Weights
 
-This step merges LoRA weights to generate full model weights (safetensors format). Execute the following command:
+This step involves merging LoRA weights to create full model weights in safetensors format. Execute the following command:
 
 ```bash
-$ python scripts/merge_mixtral_with_chinese_lora_low_mem.py \
-    --base_model path_to_original_mixtral_dir \
-    --lora_model path_to_chinese_mixtral_lora \
+$ python scripts/merge_llama3_with_chinese_lora_low_mem.py \
+    --base_model path_to_original_llama3_dir \
+    --lora_model path_to_lora \
     --output_dir path_to_output_dir 
 ```
 
-Parameter Description:
+Parameter explanations:
 
-- `--base_model`: The directory where the original Mixtral-8x7B-v0.1 model weights and configuration files are stored
-- `--lora_model`: Directory where the decompressed files of Chinese Mixtral/Mixtral-Instruct LoRA are located, or the model call name on the HuggingFace Model Hub (will be downloaded automatically)
-- `--output_dir`: Specify the directory to save the full model weights, the default is `./`
-- (Optional) `--verbose`: Display detailed information during the merge process
+- `--base_model`: The directory containing the original Llama-3 model weights and configuration files.
+- `--lora_model`: The directory where the Llama-3-Chinese or Llama-3-Chinese-Instruct LoRA extracted files are located, or use the model calling name from 🤗 Model Hub (which will automatically download the model).
+- `--output_dir`: The directory to save the complete model weights, default is `./`
+- (Optional) `--verbose`: Display detailed information during the merging process.
+

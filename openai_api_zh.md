@@ -1,4 +1,4 @@
-## 仿OpenAI API（未更新，请勿参考）
+## 仿OpenAI API
 
 这是一个使用fastapi实现的简易的仿OpenAI API风格的服务器Demo示例。以下展示了使用Llama-3-Chinese-Instruct加载的示例。
 

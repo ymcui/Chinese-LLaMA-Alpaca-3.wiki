@@ -1,12 +1,10 @@
-## Inference Script for LongBench
+## LongBench Inference Script
 
-[LongBench](https://github.com/THUDM/LongBench/) is a benchmark for bilingual, multitask, and comprehensive assessment of **long context understanding** capabilities of large language models. This project tested the performance of the relevant models on the LongBench dataset.
+[LongBench](https://github.com/THUDM/LongBench/) is a multi-task, bilingual (Chinese and English), benchmark aimed at evaluating the **long text understanding capabilities** of large language models, covering multiple long-text application scenarios. Below is an introduction to the LongBench evaluation method.
 
-### Preparation
+### Environment Setup
 
-#### Environment setup
-
-Set up the environment according to `requirements.txt`, the related dependencies are reproduced as follows:
+Configure your environment according to the official `requirements.txt`. Here are the necessary dependencies:
 
 ```
 datasets
@@ -16,66 +14,56 @@ jieba
 fuzzywuzzy
 einops
 torch>=2.0.1
-transformers==4.37.2
+transformers==4.40.0
 ```
 
-#### Dataset Preparation
+### Data Preparation
 
-The inference script will automatically download the dataset from 🤗 Datasets.
+There is no need to download data separately. The prediction script will automatically download the required data from 🤗 Datasets.
 
-### Runing the Evaluation Script
+### Run the Prediction Script
 
-Run the following script:
+Execute the following script for inference:
 
 ```bash
-model_path=path/to/chinese_mixtral
+model_path=path/to/llama-3-chinese
 output_path=path/to/output_dir
 data_class=zh
-with_inst="true" # or "false" or "auto"
-max_length=32256
+max_length=7680
 
 cd scripts/longbench
-python pred_mixtral.py \
+python pred_mxitral.py \
     --model_path ${model_path} \
     --predict_on ${data_class} \
     --output_dir ${output_dir} \
-    --with_inst ${with_inst} \
     --max_length ${max_length} \
-    --load_in_4bit \
     --use_flash_attention_2 \
 ```
 
-#### Arguments
+#### Parameter Explanation
 
-* `--model_path ${model_path}`: Path to the model to be evaluated (the **full** Chinese-Mixtral model or Chinese-Mixtral-Instrcut model, not LoRA).
-* `--predict_on {data_class}`: The tasks to predict. Possible values are `en`，`zh`，`code` or their combination such as `en,zh,code`.
-* `--output_dir ${output_dir}`：Output directory of the predictions and logs.
-* `--max_length ${max_length}`：Max length of the instructions. Notice that the lengths of system prompt and task-related prompt is not included.
-* `--with_inst ${with_inst}`：Whether use the system prompt and template of Chinese-Mixtral-Instruct when constructing the instructions:
-  - `true`：Use the system prompt and template on **all** tasks
-  - `false`：Use the system prompt and template on **none** of tasks
-  - `auto`：Use the system prompt and template on **some** tasks (default strategy of LongBench official code)
-  
-  We suggest setting `--with_inst` to `false`.
-* `--gpus ${gpus}`：Specify GPUs with this argument, such as `0,1`.
-* `--e`：Predict on the LongBench-E dataset. See the official documentation for details of LongBench-E.
-* `--load_in_4bit` : Loads the model in 4-bit quantization form
-* `--use_flash_attention_2` : Use flash-attn2 to accelerate inference, otherwise use SDPA to accelerate.
+* `--model_path ${model_path}`: Directory where the evaluation model is located (complete Llama-3-Chinese or Llama-3-Chinese-Instruct model, not LoRA)
+* `--predict_on {data_class}`: Specifies the task set for prediction, which can be `en`, `zh`, `code`, or combinations thereof, separated by commas, e.g., `en,zh,code`
+* `--output_dir ${output_dir}`: Directory for storing evaluation results
+* `--max_length ${max_length}`: Maximum length of the prompt. Note that this length does not include the task-specific prompt
+* `--gpus ${gpus}`: To specify particular GPUs, use this parameter, e.g., `0,1`
+* `--e`: Predict on the LongBench-E dataset. Refer to the official LongBench documentation for detailed explanations of LongBench-E.
+* `--load_in_4bit`: Load the model in 4bit quantized form if there is insufficient VRAM.
+* `--use_flash_attention_2`: Use Flash-Attention 2 for accelerated inference, otherwise SDPA is used for acceleration
 
+After the model completes its run, prediction files (in jsonl format) for the respective tasks will be generated in `${output_dir}/pred/` or `${output_dir}/pred_e/` (depending on whether you tested on LongBench-E, i.e., whether `-e` was used). To calculate the performance metrics, execute the following command:
 
-
-When the script has finished running, the prediction files are stored under `${output_dir}/pred/` or `${output_dir}/pred_e/` (depends on if testing on LongBench-E). Run the following command to compute metrics: 
 ```bash
 python eval.py --output_dir ${output_dir}
 ```
 
-If testing on LongBench-E, provide `-e` when computing metrics:
+If `-e` was used during prediction, provide the `-e` parameter during evaluation as well:
 
 ```bash
 python eval.py --output_dir ${output_dir} -e
 ```
 
-The results are stored in `${output_dir}/result.json` or `${output_dir}/pred_e/result.json`. For example, the results of Chinese-Mixtral-Instruct on LongBench Chinese tasks (`--predict_on zh`) are:
+The results will be stored under `${output_dir}/pred/result.json` or `${output_dir}/pred_e/result.json`. For example:
 
 ```json
 {

@@ -1,24 +1,24 @@
 ## Using Ollama for Chatting
 
-[Ollama](https://ollama.com) is a multi-platform (macOS, Windows, Linux) large model chat program capable of loading models in GGUF format (`llama.cpp`). The following is a brief introduction on how to use it. For other purposes, please try it out yourself and refer to the official manual for more information.
+[Ollama](https://ollama.com) is a cross-platform (macOS, Windows, Linux) large model chat program capable of loading GGUF format models (from llama.cpp). Here's a brief guide on how to use it. For additional functionalities, please explore and consult the official manual.
 
 ### Step 1: Download the Application for Your Platform
 
-Go to the official page to download the software for your platform: https://ollama.com/download
+Go to the official page to download the software for your platform: [Ollama Download](https://ollama.com/download)
 
 <img width="456" alt="image" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/6430ae79-88a4-4118-9589-6c7cecf8045f">
 
 ### Step 2: Install Ollama
 
-- macOS: After downloading, directly drag it into "Applications"
-- Windows preview: Download and run the exe file
-- Linux: Execute the following command
+- **macOS**: After downloading, drag it into the "Applications" folder.
+- **Windows preview**: Download and run the .exe file.
+- **Linux**: Execute the following command:
+  
+  ```
+  curl -fsSL https://ollama.com/install.sh | sh
+  ```
 
-```
-curl -fsSL https://ollama.com/install.sh | sh
-```
-
-For other platforms, please refer to: https://github.com/ollama/ollama?tab=readme-ov-file#ollama
+For other platforms, refer to: [Ollama GitHub](https://github.com/ollama/ollama?tab=readme-ov-file#ollama)
 
 ### Step 3: Create a `Modelfile`
 
@@ -26,27 +26,27 @@ Write a `Modelfile` in a text editor with the following content:
 
 ```
 FROM /your-path-to-ggml/ggml-model-q8_0.gguf
-TEMPLATE """{{ if .System }}system
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
 
-{{ .System }}{{ end }}{{ if .Prompt }}user
+{{ .System }}<|eot_id|>{{ end }}{{ if .Prompt }}<|start_header_id|>user<|end_header_id|>
 
-{{ .Prompt }}{{ end }}assistant
+{{ .Prompt }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
 
-{{ .Response }}"""
+{{ .Response }}<|eot_id|>"""
 SYSTEM """"""
 PARAMETER num_keep 24
-PARAMETER stop 
-PARAMETER stop 
-PARAMETER stop 
+PARAMETER stop <|start_header_id|>
+PARAMETER stop <|end_header_id|>
+PARAMETER stop <|eot_id|>
 PARAMETER stop assistant
 ```
 
-Where:
+Here:
 
-- `FROM` points to the path of the GGUF file, here used is the Instruct model for chat interaction
-- `TEMPLATE` defines the instruction template format for Llama-3-Instruct
-- `SYSTEM` sets system commands (currently set to none)
-- `PARAMETER` fields define some hyperparameters, see the detailed list here: https://github.com/ollama/ollama/blob/main/docs/modelfile.md
+- `FROM` specifies the path to the GGUF file. Since this is for interactive chatting, **use the Instruct model**.
+- `TEMPLATE` defines the format for the Llama-3-Instruct instruction template.
+- `SYSTEM` defines the system instructions (currently set to empty).
+- `PARAMETER` sets several hyperparameters, for a detailed list see: [Ollama Modelfile Documentation](https://github.com/ollama/ollama/blob/main/docs/modelfile.md)
 
 ### Step 4: Create a Model Instance
 
@@ -56,7 +56,7 @@ Run the following command in the terminal to create a model instance named llama
 ollama create llama3-zh-inst -f Modelfile
 ```
 
-Log output during the creation process like:
+You should see a process log output like this:
 
 ```
 transferring model data
@@ -73,16 +73,16 @@ writing manifest
 success
 ```
 
-After the output says `success`, it indicates the creation is complete.
+When it outputs `success`, it indicates the creation is complete.
 
 ### Step 5: Start Chatting
 
-Enter the following command to start the chat program
+Enter the following command to start the chat program:
 
 ```bash
 ollama run llama3-zh-inst
 ```
 
-After `>>>`, enter user commands; type `/bye` to end the chat.
+Type your prompts after `>>>`; to end the chat, type `/bye`.
 
-For other uses of ollama, please refer to the official documentation: https://github.com/ollama/ollama?tab=readme-ov-file#cli-reference
+For other uses of Ollama, please refer to the official documentation: [Ollama CLI Reference](https://github.com/ollama/ollama?tab=readme-ov-file#cli-reference)

@@ -46,23 +46,27 @@ $ ./quantize llama-3-chinese-instruct-8b/ggml-model-f16.gguf llama-3-chinese-ins
 
 ### Step 3: 加载并启动模型
 
-由于本项目推出的Llama-3-Chinese-Instruct使用了原版[Llama-3-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct)的指令模板，请首先将本项目的`scripts/llama-cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容如下所示，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。
+由于本项目推出的Llama-3-Chinese-Instruct使用了原版[Llama-3-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct)的指令模板，请首先将本项目的`scripts/llama_cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容如下所示，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。
 
 - GPU推理：cuBLAS/Metal编译需要指定offload层数，在`./main`中指定例如`-ngl 40`表示offload 40层模型参数到GPU
 
 
 ```bash
-./main -m $1 --color --interactive-first \
+FIRST_INSTRUCTION=$2
+SYSTEM_PROMPT="You are a helpful assistant. 你是一个乐于助人的助手。"
+
+./main -m $1 --color -i \
 -c 0 -t 6 --temp 0.2 --repeat_penalty 1.1 -ngl 999 \
---in-prefix '<|start_header_id|>user<|end_header_id|>' \
---in-suffix '<|eot_id|><|start_header_id|>assistant<|end_header_id|>' 
+--in-prefix '<|start_header_id|>user<|end_header_id|>\n\n' \
+--in-suffix '<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n' \
+-p "<|start_header_id|>system<|end_header_id|>\n\n$SYSTEM_PROMPT<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n$FIRST_INSTRUCTION<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
 ```
 
 使用以下命令启动聊天。
 
 ```bash
 $ chmod +x chat.sh
-$ ./chat.sh ggml-model-q4_0.gguf
+$ ./chat.sh ggml-model-q4_0.gguf 你好
 ```
 在提示符 `>` 之后输入你的prompt，`cmd/ctrl+c`中断输出，多行信息以`\`作为行尾。如需查看帮助和参数说明，请执行`./main -h`命令。
 

@@ -63,7 +63,7 @@ python eval.py --output_dir ${output_dir}
 python eval.py --output_dir ${output_dir} -e
 ```
 
-计算结果存放在`${output_dir}/pred/result.json`或`${output_dir}/pred_e/result.json`下。例如在LongBench中文任务上测试（`--predict_on zh`) Llama-3-Chinese-Instruct，结果为：
+计算结果存放在`${output_dir}/pred/result.json`或`${output_dir}/pred_e/result.json`下。形如：
 
 ```json
 {

@@ -1,31 +1,41 @@
-## Chat with LM Studio
+## Using LM Studio for Chatting
 
-[LM Studio](https://lmstudio.ai) is a multi-platform (macOS, Windows, Linux) chat application for large language models, which supports GGUF models (llama.cpp compatible). The following briefly introduces basic usage. Please check their official website for more information.
+[LM Studio](https://lmstudio.ai) is a cross-platform (macOS, Windows, Linux) large model chat program capable of loading GGUF format models (from llama.cpp). Below, I'll briefly explain how to use it on macOS as an example. For other uses, please try it yourself and consult the official manual for more information.
 
-### Step1: Download application
+### Step 1: Download the Application for Your Platform
+
+Official download link: [LM Studio](https://lmstudio.ai)
 
 <img width="724" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/43be5862-c01e-42bc-bd05-5d29428add39">
 
-### Step2: organize model folder
+### Step 2: Organize the Model Directory
 
-Create a new folder `models`, and organize the model file as follows (you can also use `ln` command here). For example, `hfl/chinese-mixtral-instruct` model can be organized as follows, where the GGUF model file should be placed.
+Create a `models` directory and organize the model files in a format similar to that used by Hugging Face's model repository. You can copy the models or set up symbolic links. For example, the `hfl/llama-3-chinese-instruct-8b` model could be organized in the following directory structure, with the GGUF model (in llama.cpp format) in the last layer:
 
 ```
 - hfl
-  - chinese-mixtral-instruct
-    - ggml-model-q4_0.gguf
+  - llama-3-chinese-instruct-8b
+    - ggml-model-q8_0.gguf
 ```
 
-### Step3: configure model folder
+### Step 3: Open the Application and Set the Model Directory
 
-Click the last button. In local models folder, click `change`, navigate the `models` folder which was created in the previous step. After this step, all supported models will be listed. Please select Mistral Instruct as the chat template.
+1) After opening the program, click on the last folder icon TAB on the left side.
+
+2) In the Local models folder section, click change and point it to the newly created models directory from Step 2.
+
+3) Once set up, all recognized models will be listed (if none are recognized, try restarting the program).
+
+4) Click on “choose default preset” and select the Llama 3 instruction template.
 
 <img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/eb318cfd-dd08-4d34-8cf2-a1703e85db1b">
 
-*Note: Currently, Mixtral model is recognized as LLaMA, which does not affect the model inference.*
+### Step 4: Start Chatting
 
-### Step4: begin chat
+1) Click the third conversation button on the left to enter the chat program.
 
-Click the third button for chatting. You can choose the model on top of the interface. Right side bar shows system prompt, enabling GPU, context size, etc. Left side bar shows history conversations.
+2) At the top, select a model to load; on the right sidebar, you can set system instructions, enable GPU, context window size, etc.; on the left sidebar, you can start a new conversation.
 
 <img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/bf78014f-1cdb-4363-b8bb-877f5c59eacb">
+
+These steps should help you get started with using LM Studio to run large language models and engage in interactive chat sessions using your model of choice!

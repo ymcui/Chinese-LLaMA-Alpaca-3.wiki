@@ -1,29 +1,29 @@
 ## Frequently Asked Questions
 
-### Question 1: Why didn't you expand the vocabulary like in the first and second phase projects?
+### Question 1: Why didn't you expand the vocabulary like in phases one and two?
 
-Answer: There are several reasons: 1) The Llama-3 vocabulary has been expanded to 128K, which is a significant increase from its previous generations; 2) Encoding efficiency tests on the Chinese Wikipedia show that the Llama-3 vocabulary has about the same efficiency as our Chinese LLaMA-2 (around 95%); 3) Our work with the Chinese Mixtral indicates that expanding the vocabulary is not a necessary condition for large model language transfer.
+Answer: For several reasons: 1) The Llama-3 vocabulary has already been expanded to 128K, which is a significant increase compared to its predecessors; 2) Encoding efficiency tests on the Chinese Wikipedia show that the Llama-3 vocabulary's efficiency is roughly equivalent to our Chinese LLaMA-2 (about 95%); 3) Our work on [Chinese Mixtral](https://github.com/ymcui/Chinese-Mixtral) demonstrates that expanding the vocabulary is not a necessary condition for large model language transfer. Relevant experiments can be referenced in our paper: https://arxiv.org/abs/2403.01851
 
 ### Question 2: Will there be a 70B version released?
 
-Answer: Due to resource constraints, there is no guarantee at this time. We will consider training it if an appropriate opportunity arises.
+Answer: Currently, there is no guarantee. Training might be considered if a suitable opportunity arises.
 
-### Question 3: Why is the instruction model no longer called Alpaca?
+### Question 3: Why is the instruction model not called Alpaca anymore?
 
-Answer: This is due to the limitations in the Llama-3 license regarding resource distribution.
+Answer: Due to the constraints related to resource distribution described in the Llama-3 license.
 
 ### Question 4: Can the models in this repository be used commercially?
 
-Answer: Yes, but please carefully read the commercial licensing requirements of the original Llama-3 beforehand. Developers should be responsible for the compliance of the models they use and seek legal support if necessary. This project is not responsible for any results or consequential losses arising from the use of these models.
+Answer: Yes, but please carefully read the commercial licensing requirements of the original Llama-3 beforehand. Developers are responsible for compliance when using these models and should seek legal support if necessary. This project is not responsible for any results or consequential losses arising from the use of these models.
 
-### Question 5: Why not perform full pre-training on the model and instead use LoRA?
+### Question 5: Why not perform full pre-training on the model instead of using LoRA?
 
-Answer: This decision is based on several factors: 1) Training costs and efficiency; 2) Llama has evolved over three generations, with its Chinese capabilities also gradually improving—LoRA incremental training can quickly enhance its understanding and generation of Chinese; 3) We have benchmarked some community Chinese Llama-3 models and found that models trained with full parameters are not superior to those trained with the PEFT method. Hence, using LoRA is a result of balancing various factors.
+Answer: For several reasons: 1) Training cost and efficiency; 2) Llama has evolved through three generations, with its Chinese capabilities also gradually improving, and LoRA allows for rapid enhancement of Chinese understanding and generation capabilities; 3) Benchmark tests on some open-source Chinese Llama-3 models show that models trained with full parameters do not outperform those trained using the PEFT method. Therefore, using LoRA in this project is the result of balancing multiple factors.
 
-### Question 6: Why is the Llama-3-Chinese dialogue effect not good?
+### Question 6: Why are the conversational capabilities of Llama-3-Chinese not good?
 
-Answer: Llama-3-Chinese is a base model, not a dialogue model, and is primarily used for secondary fine-tuning and other purposes. For interactive uses such as dialogue/queries, please use the Instruct version.
+Answer: Llama-3-Chinese is a foundational model, not a conversational model. It is primarily used for purposes such as fine-tuning. For conversational/question-and-answer purposes, please use the Instruct version.
 
-### Question 7: Why would the instruction model reply that it is ChatGPT?
+### Question 7: Why does the instruction model reply saying it is ChatGPT?
 
-Answer: **We did not add any identity data during the training of the instruction model**; thus, the model's output mainly depends on the training data from the SFT phase. Since the SFT data included a large amount of data scraped from ChatGPT, the model tends to mimic ChatGPT's behavior, hence replying that it is ChatGPT. Users need not focus too much on this issue. If needed, they can: 1) write system commands to give the model identity information; 2) construct their own identity instruction data and further fine-tune based on our model.
+Answer: **We did not include any identity data during the training of the instruction model**; therefore, the model's output mainly depends on the training data used during the SFT stage. Since the SFT data incorporated a lot of data scraped from ChatGPT, the model tends to mimic ChatGPT's behavior, which is why it might reply that it is ChatGPT. Users are advised not to worry about this aspect. If needed, you can: 1) Write system instructions to assign identity information to the model; 2) Construct identity instruction data and further fine-tune on top of our model.
