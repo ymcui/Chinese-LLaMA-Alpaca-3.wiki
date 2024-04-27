@@ -47,7 +47,7 @@ PARAMETER stop assistant
 
 ### Step 4：创建模型实例
 
-命令行中运行以下命令，创建一个名为llama3-zh-inst的模型实例，加载`Modelfile`配置：
+命令行中运行以下命令，创建一个名为`llama3-zh-inst`（名字可自定义）的模型实例，加载`Modelfile`配置：
 ```bash
 ollama create llama3-zh-inst -f Modelfile
 ```

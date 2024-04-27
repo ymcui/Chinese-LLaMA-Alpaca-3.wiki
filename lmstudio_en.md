@@ -6,7 +6,7 @@
 
 Official download link: [LM Studio](https://lmstudio.ai)
 
-<img width="724" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/43be5862-c01e-42bc-bd05-5d29428add39">
+<img width="800" alt="image" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/408bb076-49cf-4e16-b691-30a15ac1b6c2">
 
 ### Step 2: Organize the Model Directory
 
@@ -28,7 +28,7 @@ Create a `models` directory and organize the model files in a format similar to 
 
 4) Click on “choose default preset” and select the Llama 3 instruction template.
 
-<img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/eb318cfd-dd08-4d34-8cf2-a1703e85db1b">
+![step3](https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/c785c192-7c82-4101-a7f6-00b773834856)
 
 ### Step 4: Start Chatting
 
@@ -36,6 +36,6 @@ Create a `models` directory and organize the model files in a format similar to 
 
 2) At the top, select a model to load; on the right sidebar, you can set system instructions, enable GPU, context window size, etc.; on the left sidebar, you can start a new conversation.
 
-<img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/bf78014f-1cdb-4363-b8bb-877f5c59eacb">
+![step4](https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/22f273c2-c70b-431d-a281-9c9490e0f217)
 
 These steps should help you get started with using LM Studio to run large language models and engage in interactive chat sessions using your model of choice!

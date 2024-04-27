@@ -40,8 +40,8 @@ $ LLAMA_METAL=1 make
 目前llama.cpp已支持`.safetensors`文件以及Hugging Face格式`.bin`转换为FP16的GGUF格式。
 
 ```bash
-$ python convert.py llama-3-chinese-instruct-8b --outtype f16 --vocab-type bpe
-$ ./quantize llama-3-chinese-instruct-8b/ggml-model-f16.gguf llama-3-chinese-instruct-8b/ggml-model-q4_0.gguf q4_0
+$ python convert.py llama-3-chinese-8b-instruct --outtype f16 --vocab-type bpe
+$ ./quantize llama-3-chinese-instruct-8b/ggml-model-f16.gguf llama-3-chinese-8b-instruct/ggml-model-q4_0.gguf q4_0
 ```
 
 ### Step 3: 加载并启动模型
