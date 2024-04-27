@@ -35,7 +35,6 @@ python eval.py \
 * `ntrain`：指定few-shot实例的数量（5-shot：`ntrain=5`，0-shot：`ntrain=0`）
 * `save_dir`：指定评测结果的输出路径
 * `do_test`：在valid或test集上测试：当`do_test=False`，在valid集上测试；当`do_test=True`，在test集上测试
-* `load_in_4bit`：显存不足的情况下以4bit量化形式加载模型
 * `use_flash_attention_2`：使用flash-attn2加速推理，否则使用SDPA加速。
 
 

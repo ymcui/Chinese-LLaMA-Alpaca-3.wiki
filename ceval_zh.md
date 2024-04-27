@@ -22,11 +22,8 @@ output_path=path/to/your_output_dir
 cd scripts/ceval
 python eval.py \
     --model_path ${model_path} \
-    --cot False \
     --few_shot False \
     --with_prompt False\
-    --constrained_decoding True \
-    --temperature 0.2 \
     --n_times 1 \
     --ntrain 5 \
     --do_save_csv False \
@@ -38,20 +35,11 @@ python eval.py \
 
 * `model_path`：待评测模型所在目录（**完整**的Llama-3-Chinese或Llama-3-Chinese-Instruct模型，非LoRA）
 
-* `cot`：是否使用chain-of-thought
-
 * `few_shot`：是否使用few-shot
 
 * `ntrain`：`few_shot=True`时，指定few-shot实例的数量（5-shot：`ntrain=5`）；`few_shot=False`时该项不起作用
 
 * `with_prompt`：模型输入是否包含针对Llama-3-Instruct模型的指令模板
-
-* `constrained_decoding`：由于C-Eval评测的标准答案格式为选项'A'/'B'/'C'/'D'，所以我们提供了两种从模型生成内容中抽取答案的方案：
-  * 当`constrained_decoding=True`，计算模型生成的第一个token分别为'A', 'B', 'C', 'D'的概率，选择其中概率最大的一个作为答案
-
-  * 当`constrained_decoding=False`，用正则表达式从模型生成内容中提取答案
-
-* `temperature`：模型解码时的温度
 
 * `n_times`：指定评测的重复次数，将在`output_dir`下生成指定次数的文件夹
 
@@ -60,7 +48,7 @@ python eval.py \
 * `output_dir`：指定评测结果的输出路径
 
 * `do_test`：在valid或test集上测试：当`do_test=False`，在valid集上测试；当`do_test=True`，在test集上测试
-* `load_in_4bit`：以4bit量化形式加载模型
+
 * `use_flash_attention_2`：使用flash-attn2加速推理，否则使用SDPA加速。
 
 
