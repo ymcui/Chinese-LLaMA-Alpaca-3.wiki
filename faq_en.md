@@ -28,6 +28,6 @@ Answer: Llama-3-Chinese is a foundational model, not a conversational model. It 
 
 Answer: **We did not include any identity data during the training of the instruction model**; therefore, the model's output mainly depends on the training data used during the SFT stage. Since the SFT data incorporated a lot of data scraped from ChatGPT, the model tends to mimic ChatGPT's behavior, which is why it might reply that it is ChatGPT. Users are advised not to worry about this aspect. If needed, you can: 1) Write system instructions to assign identity information to the model; 2) Construct identity instruction data and further fine-tune on top of our model.
 
-### Question 8: Did you use Meta-Llama-3-Instruct for training?
+### Question 8: Why not train on Meta-Llama-3-Instruct? 
 
-Answer: **No.** We did not use Meta-Llama-3-Instruct. All models are trained from Meta-Llama-3 (not the instruct version).
+Answer: Our previous work on Chinese Mixtral (https://arxiv.org/abs/2403.01851) shows that if large-scale pre-training is to be performed, the foundation model should be selected for PT+SFT instead of PT+SFT on the instruction model. Therefore, this project made corresponding experimental settings based on the above experience (not to say that Llama-3 is also the case, but it is just a choice based on experience). If you are interested in technical details, please read [our paper](https://arxiv.org/abs/2403.01851).
