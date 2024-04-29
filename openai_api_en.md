@@ -2,7 +2,7 @@
 
 This is a simple demo of a server styled after the OpenAI API, implemented with fastapi.
 
-The following shows an example of loading with Llama-3-Chinese-Instruct-8B.
+The following shows an example of loading with Llama-3-Chinese-8B-Instruct.
 
 ## Deployment
 

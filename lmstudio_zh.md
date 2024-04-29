@@ -11,11 +11,11 @@
 ### Step 2: 整理模型目录
 
 新建一个`models`目录，并按以下格式整理模型文件（可以复制，也可以设置软连接），与HuggingFace模型库中的命名类似。
-例如：`hfl/llama-3-chinese-instruct-8b`模型可以按以下目录形式设置，其中最后一层里放入GGUF模型（llama.cpp格式）。
+例如：`hfl/llama-3-chinese-8b-instruct`模型可以按以下目录形式设置，其中最后一层里放入GGUF模型（llama.cpp格式）。
 
 ```
 - hfl
-  - llama-3-chinese-instruct-8b
+  - llama-3-chinese-8b-instruct
     - ggml-model-q8_0.gguf
 ```
 

@@ -28,12 +28,12 @@ text-generation-webui currently supports models in **Hugging Face** and **GGUF**
 
 #### Hugging Face Compatible Format
 
-Place the **full version** of Llama-3-Chinese-Instruct-8B in the models folder of text-generation-webui, with the following directory structure:
+Place the **full version** of Llama-3-Chinese-8B-Instruct in the models folder of text-generation-webui, with the following directory structure:
 
 ```
 text-generation-webui
 └── models
-    └── llama-3-chinese-instruct
+    └── llama-3-chinese-8b-instruct
         ├── config.json
         ├── generation_config.json
         ├── model-00001-of-00004.safetensors
@@ -53,7 +53,7 @@ For GGUF format, you can place it as a single file directly into the correspondi
 ```
 text-generation-webui
 └── models
-    └── llama-3-chinese-instruct-q4_k.gguf
+    └── llama-3-chinese-8b-instruct-q4_k.gguf
 ```
 
 ### Step 3: Load Model and Configuration
@@ -72,7 +72,7 @@ The interface looks like this:
 
 Next, some configurations need to be done:
 
-1. Select the `model` tab, choose `llama-3-chinese-instruct` from the dropdown list, then click the `load` button to load the model.
+1. Select the `model` tab, choose `llama-3-chinese-8b-instruct` from the dropdown list, then click the `load` button to load the model.
 2. Select the `parameters` tab, then select the `instruction template` tab, choose `Llama 3` instruction template, and click the `load` button.
 
 ### Step 4: Start Chatting

@@ -10,11 +10,11 @@ Official download link: [LM Studio](https://lmstudio.ai)
 
 ### Step 2: Organize the Model Directory
 
-Create a `models` directory and organize the model files in a format similar to that used by Hugging Face's model repository. You can copy the models or set up symbolic links. For example, the `hfl/llama-3-chinese-instruct-8b` model could be organized in the following directory structure, with the GGUF model (in llama.cpp format) in the last layer:
+Create a `models` directory and organize the model files in a format similar to that used by Hugging Face's model repository. You can copy the models or set up symbolic links. For example, the `hfl/llama-3-chinese-8b-instruct` model could be organized in the following directory structure, with the GGUF model (in llama.cpp format) in the last layer:
 
 ```
 - hfl
-  - llama-3-chinese-instruct-8b
+  - llama-3-chinese-8b-instruct
     - ggml-model-q8_0.gguf
 ```
 

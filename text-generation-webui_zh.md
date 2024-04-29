@@ -27,12 +27,12 @@ N) None (I want to run models in CPU mode)
 text-generation-webui目前支持**Hugging Face**、**GGUF**等格式的模型。
 #### Hugging Face兼容格式
 
-将**完整版**Llama-3-Chinese-Instruct-8B放到text-generation-webui的models文件夹下，目录文件如下所示：
+将**完整版**Llama-3-Chinese-8B-Instruct放到text-generation-webui的models文件夹下，目录文件如下所示：
 
 ```
 text-generation-webui
 └── models
-    └── llama-3-chinese-instruct
+    └── llama-3-chinese-8b-instruct
         ├── config.json
         ├── generation_config.json
         ├── model-00001-of-00004.safetensors
@@ -49,7 +49,7 @@ text-generation-webui
 ```
 text-generation-webui
 └── models
-    └── llama-3-chinese-instruct-q4_k.gguf
+    └── llama-3-chinese-8b-instruct-q4_k.gguf
 ```
 ### Step 3: 加载模型和配置
 
@@ -67,7 +67,7 @@ Running on local URL:  http://127.0.0.1:7860
 
 接下来要进行一些配置：
 
-1）选择`model`选项卡，在下拉列表里选择`llama-3-chinese-instruct`，再点击`load`按钮，即可加载模型。
+1）选择`model`选项卡，在下拉列表里选择`llama-3-chinese-8b-instruct`，再点击`load`按钮，即可加载模型。
 
 2）选择`parameters`选项卡，再选择`instruction tempalte`选项卡，选择`Llama 3`指令末班，再点击`load`按钮。
 
