@@ -1,6 +1,6 @@
 ## 使用Ollama进行聊天
 
-[Ollama](https://ollama.com) ](https://lmstudio.ai)是一个多平台（macOS, Windows, Linux）的大模型聊天程序，能够加载GGUF格式（llama.cpp）的模型。接下来将简要介绍使用方法。其余用途请自行尝试和查阅官方手册进行了解。
+[Ollama](https://ollama.com) 是一个多平台（macOS, Windows, Linux）的大模型聊天程序，能够加载GGUF格式（llama.cpp）的模型。接下来将简要介绍使用方法。其余用途请自行尝试和查阅官方手册进行了解。
 
 ### Step 1: 下载对应平台的应用程序
 
@@ -47,7 +47,7 @@ PARAMETER stop assistant
 
 ### Step 4：创建模型实例
 
-命令行中运行以下命令，创建一个名为llama3-zh-inst的模型实例，加载`Modelfile`配置：
+命令行中运行以下命令，创建一个名为`llama3-zh-inst`（名字可自定义）的模型实例，加载`Modelfile`配置：
 ```bash
 ollama create llama3-zh-inst -f Modelfile
 ```

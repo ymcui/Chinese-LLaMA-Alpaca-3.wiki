@@ -1,10 +1,6 @@
 ## 仿OpenAI API
 
-> 更加详细的OpenAI API信息：<https://platform.openai.com/docs/api-reference>
-
-这是一个使用fastapi实现的简易的仿OpenAI API风格的服务器Demo示例。
-
-以下展示了使用Chinese-Mixtral-Instruct以4bit方式加载的示例，测试设备为A100 (40G)，约占用24.4G显存。
+这是一个使用fastapi实现的简易的仿OpenAI API风格的服务器Demo示例。以下展示了使用Llama-3-Chinese-Instruct加载的示例。
 
 ### 部署方式
 
@@ -17,14 +13,18 @@ pip install fastapi uvicorn shortuuid sse_starlette peft bitsandbytes
 #### 启动命令
 
 ``` shell
-python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/base_model --lora_model /path/to/lora_model --gpus 0,1
+python scripts/oai_api_demo/openai_api_server.py \
+--base_model /path/to/base_model \
+--lora_model /path/to/lora_model \
+--gpus 0,1 \
+--use_flash_attention_2
 ```
 
 参数说明：
 
-- `--base_model {base_model}`：存放HF格式的LLaMA-2模型权重和配置文件的目录，可以是合并后的中文Alpaca-2模型（此时无需提供`--lora_model`），也可以是转后HF格式后的原版LLaMA-2模型（需要提供`--lora_model`）
+- `--base_model {base_model}`：存放HF格式的Llama-3-Chinese-Instruct模型权重和配置文件的目录，可以是合并后的模型（此时无需提供`--lora_model`），也可以是转后HF格式后的原版Llama-3-Instruct模型（需要提供`--lora_model`）
 
-- `--lora_model {lora_model}`：中文Alpaca-2 LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称。若不提供此参数，则只加载--base_model指定的模型
+- `--lora_model {lora_model}`：Llama-3-Chinese-Instruct的LoRA解压后文件所在目录，也可使用🤗Model Hub模型调用名称。若不提供此参数，则只加载`--base_model`指定的模型
 
 - `--tokenizer_path {tokenizer_path}`：存放对应tokenizer的目录。若不提供此参数，则其默认值与`--lora_model`相同；若也未提供`--lora_model`参数，则其默认值与--base_model相同
 
@@ -40,9 +40,7 @@ python scripts/openai_server_demo/openai_api_server.py --base_model /path/to/bas
 
 ### 文字接龙（completion）
 
-最基础的API接口，输入prompt，输出语言大模型的文字接龙（completion）结果。
-
-API DEMO内置有prompt模板，prompt将被套入instruction模板中，这里输入的prompt应更像指令而非对话。
+最基础的API接口，输入prompt，输出语言大模型的文字接龙（completion）结果。API DEMO内置有prompt模板，prompt将被套入instruction模板中，这里输入的prompt应更像指令而非对话。
 
 #### 快速体验completion接口
 
@@ -63,7 +61,7 @@ json返回体：
   "id": "cmpl-XyN3HwTjKFbNLS88J79C5D",
   "object": "text_completion",
   "created": 1711419745,
-  "model": "chinese-mixtral",
+  "model": "llama-3-chinese",
   "choices": [
     {
       "index": 0,
@@ -95,7 +93,7 @@ json返回体：
 
 ### 聊天（chat completion）
 
-聊天接口支持多轮对话
+聊天接口支持多轮对话。
 
 #### 快速体验聊天接口
 
@@ -119,7 +117,7 @@ json返回体：
   "id": "chatcmpl-tM9d3ECpZMRojTBgYx53ej",
   "object": "chat.completion",
   "created": 1711420136,
-  "model": "chinese-mixtral",
+  "model": "llama-3-chinese",
   "choices": [
     {
       "index": 0,
@@ -163,7 +161,7 @@ json返回体：
   "id": "chatcmpl-xjXrJwWEWn8hgsWQw4XFj9",
   "object": "chat.completion",
   "created": 1711420549,
-  "model": "chinese-mixtral",
+  "model": "llama-3-chinese",
   "choices": [
     {
       "index": 0,
@@ -244,6 +242,6 @@ json返回体：
             "index": 0
         }
     ],
-    "model": "chinese-mixtral"
+    "model": "llama-3-chinese"
 }
 ```

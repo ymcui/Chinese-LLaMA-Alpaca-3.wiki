@@ -1,31 +1,88 @@
-## 使用LM Studio进行聊天
+## Using Ollama for Chatting
 
-[LM Studio](https://lmstudio.ai)是一个多平台（macOS, Windows, Linux）的大模型聊天程序，能够加载GGUF格式（llama.cpp）的模型。接下来将简要介绍使用方法。其余用途请自行尝试和查阅官方手册进行了解。
+[Ollama](https://ollama.com) is a cross-platform (macOS, Windows, Linux) large model chat program capable of loading GGUF format models (from llama.cpp). Here's a brief guide on how to use it. For additional functionalities, please explore and consult the official manual.
 
-### Step1: 下载对应平台的应用程序
+### Step 1: Download the Application for Your Platform
 
-<img width="724" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/43be5862-c01e-42bc-bd05-5d29428add39">
+Go to the official page to download the software for your platform: [Ollama Download](https://ollama.com/download)
 
-### Step2: 整理模型目录
+<img width="456" alt="image" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/6430ae79-88a4-4118-9589-6c7cecf8045f">
 
-新建一个`models`目录，并按以下格式整理模型文件（可以复制，也可以设置软连接），与HuggingFace模型库中的命名类似。
-例如：`hfl/chinese-mixtral-instruct`模型可以按以下目录形式设置，其中最后一层里放入GGUF模型。
+### Step 2: Install Ollama
+
+- **macOS**: After downloading, drag it into the "Applications" folder.
+- **Windows preview**: Download and run the .exe file.
+- **Linux**: Execute the following command:
+  
+  ```
+  curl -fsSL https://ollama.com/install.sh | sh
+  ```
+
+For other platforms, refer to: [Ollama GitHub](https://github.com/ollama/ollama?tab=readme-ov-file#ollama)
+
+### Step 3: Create a `Modelfile`
+
+Write a `Modelfile` in a text editor with the following content:
+
 ```
-- hfl
-  - chinese-mixtral-instruct
-    - ggml-model-q4_0.gguf
+FROM /your-path-to-ggml/ggml-model-q8_0.gguf
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>{{ end }}{{ if .Prompt }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}<|eot_id|>"""
+SYSTEM """"""
+PARAMETER num_keep 24
+PARAMETER stop <|start_header_id|>
+PARAMETER stop <|end_header_id|>
+PARAMETER stop <|eot_id|>
+PARAMETER stop assistant
 ```
 
-### Step3: 打开程序，设置模型库地址
+Here:
 
-打开程序之后，点击最后一个文件夹图标的TAB。在Local models folder一栏，点击change，指向上一步新建的models目录。完成设置后将会列出所有识别出的模型。设置为Mistral Instruct指令模板。
+- `FROM` specifies the path to the GGUF file. Since this is for interactive chatting, **use the Instruct model**.
+- `TEMPLATE` defines the format for the Llama-3-Instruct instruction template.
+- `SYSTEM` defines the system instructions (currently set to empty).
+- `PARAMETER` sets several hyperparameters, for a detailed list see: [Ollama Modelfile Documentation](https://github.com/ollama/ollama/blob/main/docs/modelfile.md)
 
-<img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/eb318cfd-dd08-4d34-8cf2-a1703e85db1b">
+### Step 4: Create a Model Instance
 
-*注：目前Mixtral会被识别为LLaMA，并不影响模型的推理。*
+Run the following command in the terminal to create a model instance named llama3-zh-inst, loading the `Modelfile` configuration:
 
-### Step4: 开始聊天
+```bash
+ollama create llama3-zh-inst -f Modelfile
+```
 
-点击第三个对话按钮，进入聊天程序。上方选择模型进行加载。右侧栏可设置系统指令、启用GPU、上下文窗口大小等内容。左侧栏可新建会话。
+You should see a process log output like this:
 
-<img width="1733" alt="image" src="https://github.com/ymcui/Chinese-Mixtral/assets/16095339/bf78014f-1cdb-4363-b8bb-877f5c59eacb">
+```
+transferring model data
+creating model layer
+creating template layer
+creating system layer
+creating parameters layer
+creating config layer
+using already created layer sha256:f2a44c6358e8e0a60337f8a1b31f55f457558eeefd4f344272e44b0e73a86a32
+using already created layer sha256:8ab4849b038cf0abc5b1c9b8ee1443dca6b93a045c2272180d985126eb40bf6f
+writing layer sha256:b821abf159071cfc90f0941b5ca7ef721f229cfcfadcf95b5c58d0ceb3e773c7
+writing layer sha256:dc4ec177268acc3382fc6c3a395e577bf13e9e0340dd313a75f62df95c48bc1d
+writing manifest
+success
+```
+
+When it outputs `success`, it indicates the creation is complete.
+
+### Step 5: Start Chatting
+
+Enter the following command to start the chat program:
+
+```bash
+ollama run llama3-zh-inst
+```
+
+Type your prompts after `>>>`; to end the chat, type `/bye`.
+
+For other uses of Ollama, please refer to the official documentation: [Ollama CLI Reference](https://github.com/ollama/ollama?tab=readme-ov-file#cli-reference)
