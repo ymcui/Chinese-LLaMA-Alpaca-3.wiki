@@ -27,3 +27,7 @@ Answer: Llama-3-Chinese is a foundational model, not a conversational model. It 
 ### Question 7: Why does the instruction model reply saying it is ChatGPT?
 
 Answer: **We did not include any identity data during the training of the instruction model**; therefore, the model's output mainly depends on the training data used during the SFT stage. Since the SFT data incorporated a lot of data scraped from ChatGPT, the model tends to mimic ChatGPT's behavior, which is why it might reply that it is ChatGPT. Users are advised not to worry about this aspect. If needed, you can: 1) Write system instructions to assign identity information to the model; 2) Construct identity instruction data and further fine-tune on top of our model.
+
+### Question 8: Did you use Meta-Llama-3-Instruct for training?
+
+Answer: **No.** We did not use Meta-Llama-3-Instruct. All models are trained from Meta-Llama-3 (not the instruct version).

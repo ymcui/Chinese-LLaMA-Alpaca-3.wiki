@@ -5,16 +5,18 @@
 ### 数据准备
 
 从[C-Eval官方](https://github.com/SJTU-LIT/ceval "Markdown")指定路径下载评测数据集，并解压至`data`文件夹：
+
 ```
 wget https://huggingface.co/datasets/ceval/ceval-exam/resolve/main/ceval-exam.zip
 unzip ceval-exam.zip -d data
 ```
-将`data`文件夹放置于本项目的`scripts/ceval`目录下。
 
+将`data`文件夹放置于本项目的`scripts/ceval`目录下。
 
 ### 运行预测脚本
 
 运行以下脚本：
+
 ```bash
 model_path=path/to/llama-3-chinese
 output_path=path/to/your_output_dir

@@ -36,7 +36,7 @@ python eval.py \
 * n_times：指定评测的重复次数，将在output_dir下生成指定次数的文件夹
 
 * use_flash_attention_2：使用flash-attn2加速推理，否则使用SDPA加速。
-* 
+
 * output_dir：指定评测结果的输出路径
 
 * input_dir: 指定评测数据的路径
