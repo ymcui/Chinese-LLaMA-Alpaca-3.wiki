@@ -14,7 +14,7 @@ jieba
 fuzzywuzzy
 einops
 torch>=2.0.1
-transformers==4.40.0
+transformers>=4.40.0
 ```
 
 ### Data Preparation
@@ -29,6 +29,7 @@ Execute the following script for inference:
 model_path=path/to/llama-3-chinese
 output_path=path/to/output_dir
 data_class=zh
+with_inst="auto"
 max_length=7680
 
 cd scripts/longbench
@@ -38,6 +39,7 @@ python pred_mxitral.py \
     --output_dir ${output_dir} \
     --max_length ${max_length} \
     --use_flash_attention_2 \
+    --with_inst ${with_inst}
 ```
 
 #### Parameter Explanation
@@ -48,7 +50,12 @@ python pred_mxitral.py \
 * `--max_length ${max_length}`: Maximum length of the prompt. Note that this length does not include the task-specific prompt
 * `--gpus ${gpus}`: To specify particular GPUs, use this parameter, e.g., `0,1`
 * `--e`: Predict on the LongBench-E dataset. Refer to the official LongBench documentation for detailed explanations of LongBench-E.
-* `--load_in_4bit`: Load the model in 4bit quantized form if there is insufficient VRAM.
+* `--with_inst ${with_inst}`：Whether use the system prompt and template of Llama-3-Chinese--8B-Instruct when constructing the instructions:
+  - `true`：Use the system prompt and template on **all** tasks
+  - `false`：Use the system prompt and template on **none** of tasks
+  - `auto`：Use the system prompt and template on **some** tasks (default strategy of LongBench official code)
+  
+  We suggest setting `--with_inst` to `auto` when testing Llama-3-Chinese-8B-Instruct; setting `--with_inst` to `false` when testing Llama-3-Chinese-8B.
 * `--use_flash_attention_2`: Use Flash-Attention 2 for accelerated inference, otherwise SDPA is used for acceleration
 
 After the model completes its run, prediction files (in jsonl format) for the respective tasks will be generated in `${output_dir}/pred/` or `${output_dir}/pred_e/` (depending on whether you tested on LongBench-E, i.e., whether `-e` was used). To calculate the performance metrics, execute the following command:

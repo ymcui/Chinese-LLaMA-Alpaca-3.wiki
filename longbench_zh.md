@@ -15,7 +15,7 @@ jieba
 fuzzywuzzy
 einops
 torch>=2.0.1
-transformers==4.40.0
+transformers>=4.40.0
 ```
 
 ### 数据准备
@@ -30,6 +30,7 @@ transformers==4.40.0
 model_path=path/to/llama-3-chinese
 output_path=path/to/output_dir
 data_class=zh
+with_inst="auto"
 max_length=7680
 
 cd scripts/longbench
@@ -39,6 +40,7 @@ python pred.py \
     --output_dir ${output_dir} \
     --max_length ${max_length} \
     --use_flash_attention_2 \
+    --with_inst ${with_inst}`
 ```
 
 #### 参数说明
@@ -49,7 +51,12 @@ python pred.py \
 * `--max_length ${max_length}`：指令的最大长度。注意此长度不包括任务相关prompt在内
 * `--gpus ${gpus}`：如需指定特定的GPU，请使用此参数，如`0,1`
 * `--e`：在LongBench-E数据集上进行预测。参考LongBench官方文档以了解LongBench-E的详细说明。
-* `--load_in_4bit`：显存不足的情况下，以4bit量化形式加载模型。
+* `--with_inst ${with_inst}`：在构建模型的输入指令时是否使用Llama-3-Chinese-8B-Instruct的prompt及模版：
+  - `true`：所有任务上都使用prompt及模版
+  - `false`：所有任务上都**不**使用prompt及模版
+  - `auto`：只在**部分**任务上使用prompt及模版（LongBench官方的策略）
+  
+  我们建议测试**Llama-3-Chinese-8B-Instruct**时设置`with_inst="auto"`，测试**Llama-3-Chinese-8B**时设置`with_inst="false"`
 * `--use_flash_attention_2`：使用Flash-Attention 2加速推理，否则使用SDPA加速
 
 
