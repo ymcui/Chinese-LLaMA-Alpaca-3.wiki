@@ -5,8 +5,9 @@
 1. 系统应有`make`（MacOS/Linux自带）或`cmake`（Windows需自行安装）编译工具
 2. 建议使用Python 3.10以上编译和运行该工具
 
-
 ### Step 1: 克隆和编译llama.cpp
+
+**⚠️ llama.cpp在2024年4月30日对Llama-3 pre-tokenizer做出重大改动，务必拉取最新代码进行编译！**
 
 1. （可选）如果已下载旧版仓库，建议`git pull`拉取最新代码，**并执行`make clean`进行清理**
 1. 拉取最新版llama.cpp仓库代码
@@ -40,7 +41,7 @@ $ LLAMA_METAL=1 make
 目前llama.cpp已支持`.safetensors`文件以及Hugging Face格式`.bin`转换为FP16的GGUF格式。
 
 ```bash
-$ python convert.py llama-3-chinese-8b-instruct --outtype f16 --vocab-type bpe
+$ python convert-hf-to-gguf.py llama-3-chinese-8b-instruct
 $ ./quantize llama-3-chinese-instruct-8b/ggml-model-f16.gguf llama-3-chinese-8b-instruct/ggml-model-q4_0.gguf q4_0
 ```
 

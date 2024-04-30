@@ -7,6 +7,8 @@ Using the [llama.cpp tool](https://github.com/ggerganov/llama.cpp) as an example
 
 ### Step 1: Clone and Compile llama.cpp
 
+**⚠️ llama.cpp introduced breaking changes to Llama-3 pre-tokenizer. Please pull the latest code!**
+
 1. (Optional) If you have an older version of the repository downloaded, it's recommended to `git pull` to fetch the latest code and execute `make clean` to clean up.
 2. Pull the latest version of the llama.cpp repository:
 
@@ -39,7 +41,7 @@ $ LLAMA_METAL=1 make
 Currently, llama.cpp supports converting `.safetensors` files and Hugging Face format `.bin` files to FP16 GGUF format.
 
 ```bash
-$ python convert.py llama-3-chinese-8b-instruct --outtype f16 --vocab-type bpe
+$ python convert-hf-to-gguf.py llama-3-chinese-8b-instruct
 $ ./quantize llama-3-chinese-8b-instruct/ggml-model-f16.gguf llama-3-chinese-8b-instruct/ggml-model-q4_0.gguf q4_0
 ```
 
