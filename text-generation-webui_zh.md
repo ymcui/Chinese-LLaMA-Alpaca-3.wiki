@@ -1,5 +1,7 @@
 ## 使用text-generation-webui进行推理
 
+### GGUF版仍然需要等待该软件对llama.cpp的最新改动适配，否则会出现无限生成的问题
+
 [text-generation-webui](https://github.com/oobabooga/text-generation-webui)是一种基于Gradio的用于运行大模型的Web UI，支持Hugging Face，GGUF（llama.cpp）等常见格式。
 
 ### Step 1: 安装text-generation-webui
@@ -69,7 +71,15 @@ Running on local URL:  http://127.0.0.1:7860
 
 1）选择`model`选项卡，在下拉列表里选择`llama-3-chinese-8b-instruct`，再点击`load`按钮，即可加载模型。
 
-2）选择`parameters`选项卡，再选择`instruction tempalte`选项卡，选择`Llama 3`指令末班，再点击`load`按钮。
+2）选择`parameters`选项卡，再选择`instruction tempalte`选项卡，指令模板形如：
+
+```
+{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>
+
+'+ message['content'] | trim + '<|eot_id|>' %}{% if loop.index0 == 0 %}{% set content = '<|begin_of_text|>' + content %}{% endif %}{{ content }}{% endfor %}{{ '<|start_header_id|>assistant<|end_header_id|>
+
+' }}
+```
 
 ### Step 4：开始聊天
 

@@ -1,5 +1,7 @@
 ## 使用Ollama进行聊天
 
+### GGUF版仍然需要等待该软件对llama.cpp的最新改动适配，否则会出现无限生成的问题
+
 [Ollama](https://ollama.com) 是一个多平台（macOS, Windows, Linux）的大模型聊天程序，能够加载GGUF格式（llama.cpp）的模型。接下来将简要介绍使用方法。其余用途请自行尝试和查阅官方手册进行了解。
 
 ### Step 1: 下载对应平台的应用程序
