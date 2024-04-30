@@ -50,6 +50,7 @@ $ ./quantize llama-3-chinese-8b-instruct/ggml-model-f16.gguf llama-3-chinese-8b-
 Since the project's Llama-3-Chinese-Instruct uses the original [Llama-3-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) instruction template, first copy the project's `scripts/llama_cpp/chat.sh` to the root directory of llama.cpp. The `chat.sh` file's contents are shown below, embedding a chat template and some default parameters which can be modified as needed.
 
 - For GPU inference: When compiled with cuBLAS/Metal, specify the offload layers in `./main`, e.g., `-ngl 40` to offload 40 layers of model parameters to the GPU.
+- (New) Enable FlashAttention: specify `-fa` to accelerate inference speed (depend on computing device)
 
 ```bash
 FIRST_INSTRUCTION=$2

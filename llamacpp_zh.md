@@ -50,6 +50,7 @@ $ ./quantize llama-3-chinese-instruct-8b/ggml-model-f16.gguf llama-3-chinese-8b-
 由于本项目推出的Llama-3-Chinese-Instruct使用了原版[Llama-3-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct)的指令模板，请首先将本项目的`scripts/llama_cpp/chat.sh`拷贝至llama.cpp的根目录。`chat.sh`文件的内容如下所示，内部嵌套了聊天模板和一些默认参数，可根据实际情况进行修改。
 
 - GPU推理：cuBLAS/Metal编译需要指定offload层数，在`./main`中指定例如`-ngl 40`表示offload 40层模型参数到GPU
+- （新）启用FlashAttention：命令行中添加`-fa`即可启用，可加速推理（因计算设备而异）
 
 
 ```bash
