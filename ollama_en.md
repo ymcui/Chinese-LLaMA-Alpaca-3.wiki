@@ -41,6 +41,7 @@ PARAMETER stop <|start_header_id|>
 PARAMETER stop <|end_header_id|>
 PARAMETER stop <|eot_id|>
 PARAMETER stop assistant
+PARAMETER stop Assistant
 ```
 
 Here:
