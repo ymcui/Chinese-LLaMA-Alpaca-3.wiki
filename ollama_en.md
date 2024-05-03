@@ -6,6 +6,8 @@
 
 Go to the official page to download the software for your platform: [Ollama Download](https://ollama.com/download)
 
+**⚠️ You must use v0.1.33 or above versions to fully support Llama-3 series.**
+
 <img width="456" alt="image" src="https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/assets/16095339/6430ae79-88a4-4118-9589-6c7cecf8045f">
 
 ### Step 2: Install Ollama
