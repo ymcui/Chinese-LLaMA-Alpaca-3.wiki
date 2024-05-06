@@ -9,11 +9,11 @@ Enter the `scripts/training` directory of the project and run `bash run_sft.sh` 
 lr=1e-4
 lora_rank=64
 lora_alpha=128
-lora_trainable="q_proj,v_proj,k_proj,o_proj,gate,w1,w2,w3"
+lora_trainable="q_proj,v_proj,k_proj,o_proj,gate_proj,down_proj,up_proj"
 modules_to_save="embed_tokens,lm_head"
 lora_dropout=0.05
 
-pretrained_model=path/to/hf/chinese-mixtral/dir/or/model_id
+pretrained_model=path/to/hf/llama-3-chinese/dir/or/model_id
 dataset_dir=path/to/sft/data/dir
 per_device_train_batch_size=1
 per_device_eval_batch_size=1
@@ -34,7 +34,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
     --do_train \
     --do_eval \
     --seed $RANDOM \
-    --fp16 \
+    --bf16 \
     --num_train_epochs 3 \
     --lr_scheduler_type cosine \
     --learning_rate ${lr} \
@@ -59,12 +59,9 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
     --trainable ${lora_trainable} \
     --lora_dropout ${lora_dropout} \
     --modules_to_save ${modules_to_save} \
-    --torch_dtype float16 \
+    --torch_dtype bfloat16 \
     --validation_file ${validation_file} \
-    --load_in_kbits 4 \
-    --gradient_checkpointing \
-    --ddp_find_unused_parameters False \
-    --output_router_logits
+    --load_in_kbits 16 \
 ```
 
 Some parameters are self-explanatory. Partial parameter explanations are as follows:
@@ -72,7 +69,7 @@ Some parameters are self-explanatory. Partial parameter explanations are as foll
 * `--dataset_dir`: Directory containing the instruction fine-tuning data, including one or more instruction fine-tuning data files in the Stanford Alpaca format ending with `json`.
 * `--validation_file`: The **single instruction fine-tuning file** used for the validation set, also in the Stanford Alpaca format and ending with `json`.
 * `--use_flash_attention_2`: FlashAttention-2 training enabled
-* `--load_in_kbits`: The selectable options are 16/8/4, which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
+* `--load_in_kbits`: The selectable options are 16/8/4, which means using fp16 or 8-bit/4-bit quantization for model training. The default is bf16 training.
 
 The other listed training-related hyperparameters (especially the learning rate, and parameters related to the total batch size) are for reference only. Please configure them according to the data situation and hardware conditions when actually using.
 

@@ -2,7 +2,7 @@
 
 ### Training Steps
 
-Training script: [scripts/training/run_clm_pt_with_peft.py](https://github.com/ymcui/Chinese-Mixtral/blob/main/scripts/training/run_clm_pt_with_peft.py)
+Training script: [scripts/training/run_clm_pt_with_peft.py](https://github.com/ymcui/Chinese-LLaMA-Alpaca-3/tree/main/scripts/training/run_clm_pt_with_peft.py)
 
 Go to the `scripts/training` directory of the project and run `bash run_pt.sh` to fine-tune the instructions. Single card is used by default. **Before running, users should modify the script and specify relevant parameters. The parameter values in the script are for debugging reference only**. The content of `run_pt.sh` is as follows:
 
@@ -11,11 +11,11 @@ Go to the `scripts/training` directory of the project and run `bash run_pt.sh` t
 lr=1e-4
 lora_rank=64
 lora_alpha=128
-lora_trainable="q_proj,v_proj,k_proj,o_proj,gate,w1,w2,w3"
+lora_trainable="q_proj,v_proj,k_proj,o_proj,gate_proj,down_proj,up_proj"
 modules_to_save="embed_tokens,lm_head"
 lora_dropout=0.05
 
-pretrained_model=path/to/hf/mixtral/dir
+pretrained_model=path/to/hf/meta-llama-3-8b/dir
 dataset_dir=path/to/pt/data/dir
 data_cache=temp_data_cache_dir
 per_device_train_batch_size=1
@@ -23,10 +23,7 @@ gradient_accumulation_steps=8
 block_size=1024
 output_dir=output_dir
 
-deepspeed_config_file=ds_zero2_no_offload.json
-
 torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
-    --deepspeed ${deepspeed_config_file} \
     --model_name_or_path ${pretrained_model} \
     --tokenizer_name_or_path ${pretrained_model} \
     --dataset_dir ${dataset_dir} \
@@ -35,7 +32,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --per_device_train_batch_size ${per_device_train_batch_size} \
     --do_train \
     --seed $RANDOM \
-    --fp16 \
+    --bf16 \
     --num_train_epochs 1 \
     --lr_scheduler_type cosine \
     --learning_rate ${lr} \
@@ -58,11 +55,8 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_pt_with_peft.py \
     --trainable ${lora_trainable} \
     --lora_dropout ${lora_dropout} \
     --modules_to_save ${modules_to_save} \
-    --torch_dtype float16 \
-    --load_in_kbits 4 \
-    --gradient_checkpointing \
-    --ddp_find_unused_parameters False \
-    --output_router_logits
+    --torch_dtype bfloat16 \
+    --load_in_kbits 16 \
 ```
 
 The explanation of parts of the parameters is as follows:
@@ -70,7 +64,7 @@ The explanation of parts of the parameters is as follows:
 * `--dataset_dir`: Directory of pre-training data, which can contain multiple plain text files ending with `txt`
 * `--data_cache_dir`: Specify a directory for storing data cache files
 * `--use_flash_attention_2`: FlashAttention-2 training enabled
-* `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is fp16 training.
+* `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is bf16 training.
 The other listed training-related hyperparameters, especially the learning rate and parameters related to the total batch size, are for reference only. Please configure them according to the data situation and hardware conditions in actual use.
 
 ### Multi-machine Multi-card Training
@@ -85,6 +79,5 @@ torchrun \
   --master_addr ${master_addr} \
   --master_port ${master_port} \
   run_clm_pt_with_peft.py \
-    --deepspeed ${deepspeed_config_file} \
     ...
 ```

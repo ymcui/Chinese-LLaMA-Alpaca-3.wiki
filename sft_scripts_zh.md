@@ -1,4 +1,4 @@
-## 指令精调脚本（未更新，请勿参考）
+## 指令精调脚本
 
 ### 训练步骤
 
@@ -9,11 +9,11 @@
 lr=1e-4
 lora_rank=64
 lora_alpha=128
-lora_trainable="q_proj,v_proj,k_proj,o_proj,gate,w1,w2,w3"
+lora_trainable="q_proj,v_proj,k_proj,o_proj,gate_proj,down_proj,up_proj"
 modules_to_save="embed_tokens,lm_head"
 lora_dropout=0.05
 
-pretrained_model=path/to/hf/chinese-mixtral/dir/or/model_id
+pretrained_model=path/to/hf/llama-3-chinese/dir/or/model_id
 dataset_dir=path/to/sft/data/dir
 per_device_train_batch_size=1
 per_device_eval_batch_size=1
@@ -22,10 +22,7 @@ max_seq_length=1024
 output_dir=output_dir
 validation_file=validation_file_name
 
-deepspeed_config_file=ds_zero2_no_offload.json
-
 torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
-    --deepspeed ${deepspeed_config_file} \
     --model_name_or_path ${pretrained_model} \
     --tokenizer_name_or_path ${pretrained_model} \
     --dataset_dir ${dataset_dir} \
@@ -34,7 +31,7 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
     --do_train \
     --do_eval \
     --seed $RANDOM \
-    --fp16 \
+    --bf16 \
     --num_train_epochs 3 \
     --lr_scheduler_type cosine \
     --learning_rate ${lr} \
@@ -59,12 +56,9 @@ torchrun --nnodes 1 --nproc_per_node 1 run_clm_sft_with_peft.py \
     --trainable ${lora_trainable} \
     --lora_dropout ${lora_dropout} \
     --modules_to_save ${modules_to_save} \
-    --torch_dtype float16 \
+    --torch_dtype bfloat16 \
     --validation_file ${validation_file} \
-    --load_in_kbits 4 \
-    --gradient_checkpointing \
-    --ddp_find_unused_parameters False \
-    --output_router_logits
+    --load_in_kbits 16 \
 ```
 
 其中一些参数的含义不言自明。部分参数的解释如下：
