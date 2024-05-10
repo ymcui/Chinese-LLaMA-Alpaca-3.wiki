@@ -1,8 +1,8 @@
 ## OpenAI API Demo
 
-This is a simple demo of a server styled after the OpenAI API, implemented with fastapi.
+This is a simple demo of a server styled after the OpenAI API, implemented with fastapi. The following shows an example of loading with Llama-3-Chinese-8B-Instruct.
 
-The following shows an example of loading with Llama-3-Chinese-8B-Instruct.
+Colab example: https://colab.research.google.com/drive/1mbHo-kAL_zP-JX8TIdLcYYidpTryw6KP?usp=sharing
 
 ## Deployment
 

@@ -2,6 +2,8 @@
 
 这是一个使用fastapi实现的简易的仿OpenAI API风格的服务器Demo示例。以下展示了使用Llama-3-Chinese-Instruct加载的示例。
 
+Colab部署示例：https://colab.research.google.com/drive/1mbHo-kAL_zP-JX8TIdLcYYidpTryw6KP?usp=sharing
+
 ### 部署方式
 
 #### 安装依赖
