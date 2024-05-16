@@ -65,6 +65,8 @@ The explanation of parts of the parameters is as follows:
 * `--data_cache_dir`: Specify a directory for storing data cache files
 * `--use_flash_attention_2`: FlashAttention-2 training enabled
 * `--load_in_kbits`: The selectable options are [16,8,4], which means using fp16 or 8-bit/4-bit quantization for model training. The default is bf16 training.
+* `--modules_to_save`: Modules that require additional training. Note that this part is **full fine-tuning**; if resources are limited, please set it to `None` (the effect will also be affected to some extent)
+
 The other listed training-related hyperparameters, especially the learning rate and parameters related to the total batch size, are for reference only. Please configure them according to the data situation and hardware conditions in actual use.
 
 ### Multi-machine Multi-card Training

@@ -70,6 +70,7 @@ Some parameters are self-explanatory. Partial parameter explanations are as foll
 * `--validation_file`: The **single instruction fine-tuning file** used for the validation set, also in the Stanford Alpaca format and ending with `json`.
 * `--use_flash_attention_2`: FlashAttention-2 training enabled
 * `--load_in_kbits`: The selectable options are 16/8/4, which means using fp16 or 8-bit/4-bit quantization for model training. The default is bf16 training.
+* `--modules_to_save`: Modules that require additional training. Note that this part is **full fine-tuning**; if resources are limited, please set it to `None` (the effect will also be affected to some extent)
 
 The other listed training-related hyperparameters (especially the learning rate, and parameters related to the total batch size) are for reference only. Please configure them according to the data situation and hardware conditions when actually using.
 
