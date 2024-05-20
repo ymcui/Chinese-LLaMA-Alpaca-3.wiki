@@ -40,7 +40,7 @@ python pred.py \
     --output_dir ${output_dir} \
     --max_length ${max_length} \
     --use_flash_attention_2 \
-    --with_inst ${with_inst}`
+    --with_inst ${with_inst}
 ```
 
 #### 参数说明
